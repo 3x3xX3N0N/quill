@@ -1,0 +1,60 @@
+@file:OptIn(ExperimentalJsExport::class)
+
+package quill
+
+/** Browser API for the hosted playground: run a program or transpile it. */
+@JsExport
+fun quillRun(src: String): String = runToString(src)
+
+@JsExport
+fun quillTranspile(target: String, src: String): String {
+    val p = QuillParser.parseProgram(src)
+    return when (target) {
+        "py" -> PyGen.transpile(p)
+        "kt" -> KtGen.transpile(p)
+        "wasm" -> WatGen.transpile(p)
+        "xl" -> XlGen.transpile(p)
+        "js" -> JsGen.transpile(p)
+        "rb" -> RbGen.transpile(p)
+        "jl" -> JlGen.transpile(p)
+        "scm" -> ScmGen.transpile(p)
+        "lisp" -> ClGen.transpile(p)
+        "hs" -> HsGen.transpile(p)
+        "java" -> JavaGen.transpile(p)
+        "go" -> GoGen.transpile(p)
+        "rs" -> RsGen.transpile(p)
+        "cs" -> CsGen.transpile(p)
+        "asm" -> AsmGen.transpile(p)
+        "fb" -> FbGen.transpile(p)
+        "gwbas" -> GwGen.transpile(p)
+        "clj" -> CljGen.transpile(p)
+        "raku" -> RakuGen.transpile(p)
+        "ps1" -> PsGen.transpile(p)
+        "pl" -> PlGen.transpile(p)
+        "tcl" -> TclGen.transpile(p)
+        "lua" -> LuaGen.transpile(p)
+        "php" -> PhpGen.transpile(p)
+        "awk" -> AwkGen.transpile(p)
+        "groovy" -> GroovyGen.transpile(p)
+        "c" -> CGen.transpile(p)
+        "cpp" -> CppGen.transpile(p)
+        "ll" -> LlvmGen.transpile(p)
+        "d" -> DGen.transpile(p)
+        "dart" -> DartGen.transpile(p)
+        "scala" -> ScalaGen.transpile(p)
+        "fs" -> FsGen.transpile(p)
+        "zig" -> ZigGen.transpile(p)
+        "nim" -> NimGen.transpile(p)
+        "el" -> ElispGen.transpile(p)
+        "cr" -> CrystalGen.transpile(p)
+        "ml" -> OcamlGen.transpile(p)
+        "erl" -> ErlGen.transpile(p)
+        "swift" -> SwiftGen.transpile(p)
+        "cob" -> CobolGen.transpile(p)
+        "f90" -> FortranGen.transpile(p)
+        "pas" -> PascalGen.transpile(p)
+        "ada" -> AdaGen.transpile(p)
+        "st" -> StGen.transpile(p)
+        else -> throw QuillError("unknown target: $target")
+    }
+}
